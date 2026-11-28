@@ -1,0 +1,15 @@
+Created At : 28 Nov 2026, 10:26 AM
+
+What ? Why ? What It will do ? How it will do it
+
+What:
+1. This is going to be a BookMyShow replication project trying to replicate the backend functionalities.
+
+Why Is It Being Created:
+1. This is going to be my practice project in which i will implement all the things i have learnt about
+    Spring Boot to prepare for my interviews
+
+What it Will do :
+1. It going to have first one entity : User.
+ - User will login and the user login will be done on based of MySQL
+ - I will also add a welcome message which will be show once the user logs in.
