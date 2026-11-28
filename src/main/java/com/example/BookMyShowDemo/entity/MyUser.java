@@ -13,7 +13,6 @@ import java.util.Collection;
 @Entity
 @Data
 @Table(name = "users")
-@NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
 @AllArgsConstructor
 public class MyUser implements UserDetails {
     @Id
