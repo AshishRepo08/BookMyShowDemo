@@ -2,10 +2,12 @@ package com.example.BookMyShowDemo.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "movies_information")
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Movie {
@@ -22,4 +24,6 @@ public class Movie {
         this.ticketLeft = ticketLeft;
         this.venue = venue;
     }
+
+
 }
