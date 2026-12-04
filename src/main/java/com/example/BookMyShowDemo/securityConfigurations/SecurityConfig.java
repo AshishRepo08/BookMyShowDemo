@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -21,7 +22,15 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtFilter jwtFilter) {
         http.authorizeHttpRequests(configurer -> configurer
-                .requestMatchers("/register","/bookmyshow/welcome","/jwt/login").permitAll()
+                .requestMatchers("/myUser/register","/bookmyshow/welcome","/jwt/login").permitAll()
+
+                // Framework error handling
+                .requestMatchers("/error").permitAll()                // Static resources
+                .requestMatchers("/favicon.ico", "/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
+                // Swagger (development only)
+                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                // Health checks (if required)
+                .requestMatchers("/actuator/health", "/actuator/health/liveness", "/actuator/health/readiness").permitAll()
                 .anyRequest().authenticated()
         );
         http.httpBasic(Customizer.withDefaults());
@@ -29,6 +38,8 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable());
 
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+
+        http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
         return http.build();
     }

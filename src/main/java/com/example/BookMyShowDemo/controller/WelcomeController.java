@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/bookmyshow")
 public class WelcomeController {
@@ -16,6 +18,7 @@ public class WelcomeController {
 
     @GetMapping("/book")
     public String bookTickets(Authentication authentication) {
+        System.out.println(Map.of("username", authentication.getName(), "authorities", authentication.getAuthorities(), "authenticated", authentication.isAuthenticated()));
         return "User now logged in : "  + authentication.getName() ;
     }
 }
